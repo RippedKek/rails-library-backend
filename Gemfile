@@ -56,6 +56,7 @@ group :development do
   gem "web-console"
   gem "dotenv-rails"
   gem 'bcrypt', '~> 3.1.18'
+  gem 'jwt'
 end
 
 group :test do
@@ -64,4 +65,5 @@ group :test do
   gem "selenium-webdriver"
   gem "dotenv-rails"
   gem 'bcrypt', '~> 3.1.18'
+  gem 'jwt'
 end
