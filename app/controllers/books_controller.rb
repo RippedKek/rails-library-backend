@@ -24,6 +24,33 @@ class BooksController < ApplicationController
     end
   end
 
+  def update 
+    book = Book.find_by(id: params[:id])
+    if book
+      if book.update(book_params)
+        if book.available && book.copies_count <= 0
+          book.available = false
+          book.save
+        end
+        render json: book, status: :ok
+      else
+        render json: { errors: book.errors.full_messages }, status: :unprocessable_entity
+      end
+    else
+      render json: { error: "Book not found" }, status: :not_found
+    end
+  end
+
+  def destroy
+    book = Book.find_by(id: params[:id])
+    if book
+      book.destroy
+      head :no_content
+    else
+      render json: { error: "Book not found" }, status: :not_found
+    end
+  end
+
   private
 
   def book_params
