@@ -113,12 +113,16 @@ Represents a loan of a book by a member.
 API endpoints will be added here once controllers and routes are implemented.
 Planned endpoints include:
 
-- GET /books → list all books
+### BOOK Endpoints
 
-- POST /books → add a book
+1. GET /books
+2. GET /books/:id
+3. POST /books
+4. PUT /books/:id
+5. DELETE /books/:id
 
-- GET /members → list all members
+### MEMBER Endpoints
 
-- POST /loans → create a new loan
-
-- PATCH /loans/:id/return → return a borrowed book
+1. GET /members
+2. POST /register
+3. POST /login
