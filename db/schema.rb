@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_08_16_122138) do
+ActiveRecord::Schema[8.0].define(version: 2025_08_16_145206) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -20,6 +20,9 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_16_122138) do
     t.date "published_date"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "available"
+    t.integer "copies_count"
+    t.string "isbn"
   end
 
   create_table "loans", force: :cascade do |t|
